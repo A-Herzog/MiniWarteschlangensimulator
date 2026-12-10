@@ -280,7 +280,7 @@ function fileLoad() {
 function updateLoadFromBrowserVisible() {
   let modelInLocalStorage=false;
   for (let i=0;i<5;i++) if (localStorage.getItem("model"+i)!=null) {modelInLocalStorage=true; break;}
-  fileLoadFromBrowser.style.display=modelInLocalStorage?"":"none";
+  if (typeof(fileLoadFromBrowser)!='undefined' && fileLoadFromBrowser!=null) fileLoadFromBrowser.style.display=modelInLocalStorage?"":"none";
 }
 
 /**

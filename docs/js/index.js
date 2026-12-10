@@ -36,7 +36,7 @@ modalConfirmationNoButton.innerHTML=" "+language.dialog.No;
 tabHome.innerHTML=" "+language.tabFile.title;
 tabHomeFileNew.innerHTML=" "+language.tabFile.modelNew;
 fileLoadDropTarget.innerHTML=" "+language.tabFile.modelLoad+"<br><small style='font-size: 9pt;'>"+language.tabFile.modelLoadDragDrop+"</small>";
-fileLoadFromBrowser.innerHTML=" "+language.tabFile.modelLoadFromBrowser;
+if (typeof(fileLoadFromBrowser)!='undefined' && fileLoadFromBrowser!=null) fileLoadFromBrowser.innerHTML=" "+language.tabFile.modelLoadFromBrowser;
 tabHomeFileSave.innerHTML=" "+language.tabFile.modelSave;
 tabHomeExamples.innerHTML=language.tabFile.examples;
 tabHomeExamples0.innerHTML=" "+language.tabFile.exampleSimple;
@@ -125,7 +125,7 @@ fileLoadDropTarget.ondragover=e=>fileLoadDrag(e);
 fileLoadDropTarget.ondragenter=e=>fileLoadDragEnter(e);
 fileLoadDropTarget.ondragleave=e=>fileLoadDragLeave(e);
 fileLoadDropTarget.ondrop=e=>fileLoadDrop(e);
-fileLoadFromBrowser.onclick=()=>fileLoadFromLocalStorage();
+if (typeof(fileLoadFromBrowser)!='undefined' && fileLoadFromBrowser!=null) fileLoadFromBrowser.onclick=()=>fileLoadFromLocalStorage();
 tabHomeFileSave.onclick=()=>fileSave();
 
 file_button.onclick=()=>showFileSidebar();
