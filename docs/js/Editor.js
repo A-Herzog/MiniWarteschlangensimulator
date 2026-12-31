@@ -967,6 +967,8 @@ function descriptionForParameter(parameter, element) {
   if (parameter=='limited') return language.editor.limited;
   if (parameter=='limit') return language.editor.limit;
   if (parameter=='batchMode') return language.editor.batchMode;
+  if (parameter=='earlyReleaseMode') return language.editor.batchEarlyRelease;
+  if (parameter=='earlyReleaseTime') return language.editor.batchEarlyReleaseTime;
   return "";
 }
 
@@ -993,6 +995,7 @@ function tooltipForParameter(name, element) {
   if (name=="delay") return language.editor.delayTooltip;
   if (name=="policy") return language.editor.policyTooltip;
   if (name=='batchMode') return language.editor.batchModeTooltip;
+  if (name=='earlyReleaseMode') return language.editor.batchEarlyReleaseInfo;
   return "";
 }
 
@@ -1028,6 +1031,8 @@ function nameForParameter(parameter) {
   if (parameter=='limited') return language.editor.limitedLabel;
   if (parameter=='limit') return language.editor.limitLabel;
   if (parameter=='batchMode') return language.editor.batchModeLabel;
+  if (parameter=='earlyReleaseMode') return "";
+  if (parameter=='earlyReleaseTime') return "";
   return parameter;
 }
 
@@ -1262,6 +1267,19 @@ function addEditorElements(element, parent) {
       info2.style.marginBottom="15px";
       info2.style.fontSize="80%";
       info2.innerHTML=language.editor.batchModeInfo;
+      continue;
+    }
+
+    if (name=="earlyReleaseMode") {
+      const select=document.createElement("select");
+      div.appendChild(select);
+      select.className="form-select";
+      let options="";
+      options+="<option value='0'"+((value==0)?' selected':'')+'>'+language.editor.batchEarlyReleaseOff+'</option>';
+      options+="<option value='1'"+((value==1)?' selected':'')+'>'+language.editor.batchEarlyReleaseByFirstArrivalTime+'</option>';
+      options+="<option value='2'"+((value==2)?' selected':'')+'>'+language.editor.batchEarlyReleaseByLastArrivalTime+'</option>';
+      select.innerHTML=options;
+      select.onchange=function(){element.setup[name]=select.value;}
       continue;
     }
 

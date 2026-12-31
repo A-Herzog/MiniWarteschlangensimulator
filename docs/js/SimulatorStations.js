@@ -1115,6 +1115,16 @@ class SimBatch extends SimElement {
 
     this.mode=parseInt(setup.batchMode);
 
+    this.earlyReleaseMode=parseInt(setup.earlyReleaseMode);
+    this.earlyReleaseTime=getNotNegativeFloat(setup.earlyReleaseTime);
+    if (this.earlyReleaseTime==null) return language.builderBatch.earlyReleaseTimeError;
+    this.earlyReleaseReferenceTime=0;
+    this.earlyReleaseCheckEvent=null;
+
+    //console.log(this.earlyReleaseMode);
+    //console.log(this.earlyReleaseTime);
+    // TODO: Neue Einstellungen in Simulation nutzen
+
     this._initStatistics(globalStatistics,2,{W: new statcore.Values(), N: new statcore.States(), n: new statcore.Counter()});
     this.statistics.N.set(0,0);
 
@@ -1138,34 +1148,62 @@ class SimBatch extends SimElement {
       client.startWaiting=simulator.time;
     }
 
-    /* Check if needed batch size is met */
+    /* Check if maximum batch size is met */
     if (this.queue.length>=this.bmax) {
-      switch (this.mode) {
-        case 0: /* Collect */
-          this.#justForward(simulator);
-          break;
-        case 1: /* Temporary batch */
-          this.#buildBatch(simulator);
-          break;
-      }
+      this.#work(simulator);
       return; /* No bmin check */
     }
 
+    /* Check if minimum batch size is met */
     if (this.queue.length>=this.bmin) {
       if (client==null) {
         /* Triggered by recheck event, build smaller batch now */
-        switch (this.mode) {
-          case 0: /* Collect */
-            this.#justForward(simulator);
-            break;
-          case 1: /* Temporary batch */
-            this.#buildBatch(simulator);
-            break;
-      }
+        this.#work(simulator);
       } else {
-        /* Trigger recheck event */
+        /* Plan recheck event */
         simulator.addEvent(new BatchRecheckEvent(simulator.time+0.001,this));
       }
+    }
+
+    if (this.earlyReleaseMode>0) {
+      /* Check if early release time is met */
+      if (client==null && simulator.time-this.earlyReleaseReferenceTime>=this.earlyReleaseTime) {
+        this.#work(simulator);
+      }
+
+      if (this.earlyReleaseMode==1 && client!=null && this.queue.length==1) {
+        /* Plan early release event in case of release by first arrival time and new customer */
+        this.earlyReleaseReferenceTime=simulator.time;
+        if (this.earlyReleaseCheckEvent!=null) simulator.removeEvent(this.earlyReleaseCheckEvent);
+        simulator.addEvent(this.earlyReleaseCheckEvent=new BatchRecheckEvent(simulator.time+this.earlyReleaseTime,this));
+      }
+
+      if (this.earlyReleaseMode==2 && client!=null) {
+        /* Plan early release event in case of release by last arrival time and new customer */
+        this.earlyReleaseReferenceTime=simulator.time;
+        if (this.earlyReleaseCheckEvent!=null) simulator.removeEvent(this.earlyReleaseCheckEvent);
+        simulator.addEvent(this.earlyReleaseCheckEvent=new BatchRecheckEvent(simulator.time+this.earlyReleaseTime,this));
+      }
+    }
+  }
+
+  #work(simulator) {
+    if (this.queue.length==0) return;
+
+    switch (this.mode) {
+      case 0: /* Collect */
+        this.#justForward(simulator);
+        break;
+      case 1: /* Temporary batch */
+        this.#buildBatch(simulator);
+        break;
+    }
+
+    if (this.earlyReleaseMode==1 && this.queue.length>0) {
+      /* Plan early release event in case of release by first arrival time and already customers in queue */
+      this.earlyReleaseReferenceTime=simulator.time;
+      if (this.earlyReleaseCheckEvent!=null) simulator.removeEvent(this.earlyReleaseCheckEvent);
+      simulator.addEvent(this.earlyReleaseCheckEvent=new BatchRecheckEvent(simulator.time+this.earlyReleaseTime,this));
     }
   }
 

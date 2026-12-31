@@ -406,6 +406,12 @@ lang.editor.batchModeTooltip="Kunden nur sammeln und dann gleichzeitig weiterlei
 lang.editor.batchModeInfo="Im Modus \"Sammeln\" werden die Kunden lediglich gleichzeitig weitergeleitet. Im Modus \"Batch\" wird ein temporärer Batch (wie eine Palette, auf der sich die Werkstücke befinden) gebildet."
 lang.editor.batchModeCollect="Sammeln";
 lang.editor.batchModeTemporary="Batch";
+lang.editor.batchEarlyRelease="Frühzeitige Freigabe";
+lang.editor.batchEarlyReleaseInfo="Auch unvollständige Batches können nach einer einstellbaren Zeitdauer freigegeben werden.";
+lang.editor.batchEarlyReleaseOff="Deaktiviert";
+lang.editor.batchEarlyReleaseByFirstArrivalTime="Nach Ankunftszeit des ersten Kunden";
+lang.editor.batchEarlyReleaseByLastArrivalTime="Nach Ankunftszeit des letzten Kunden";
+lang.editor.batchEarlyReleaseTime="Zeitdauer";
 
 lang.builder={};
 lang.builder.unknownStationType="Unbekannter Stationstyp";
@@ -460,6 +466,7 @@ lang.builderDuplicate.edge="Die Duplizieren-Station muss eine oder mehrere ausla
 lang.builderBatch={};
 lang.builderBatch.edge="Die Batch-Station muss genau eine auslaufende Kanten besitzen.<br>Klicken Sie auf <b><i class='bi bi-share-fill'></i> Kanten hinzufügen</b>, um die Station mit einer weiteren Station zu verbinden.";
 lang.builderBatch.b="Die angegebene Batch-Größe <b>b</b> ist ungültig.<br>Es müssen eine oder zwei durch Semikolon getrennte <b>positive Ganzzahlen</b> angegeben werden.";
+lang.builderBatch.earlyReleaseTimeError="Die angegebene Zeitdauer für die frühzeitige Freigabe ist ungültig.<br>Es muss eine <b>nichtnegative Zahl</b> angegeben werden.";
 
 lang.builderSeparate={};
 lang.builderSeparate.edge="Die Trennen-Station muss genau eine auslaufende Kanten besitzen.<br>Klicken Sie auf <b><i class='bi bi-share-fill'></i> Kanten hinzufügen</b>, um die Station mit einer weiteren Station zu verbinden.";
@@ -1002,6 +1009,12 @@ lang.editor.batchModeTooltip="Either collect the customers and then forward them
 lang.editor.batchModeInfo="In \"Collect\" mode, customers are simply forwarded simultaneously. In \"Batch\" mode, a temporary batch (like a pallet holding the workpieces) is formed."
 lang.editor.batchModeCollect="Collect";
 lang.editor.batchModeTemporary="Batch";
+lang.editor.batchEarlyRelease="Early release";
+lang.editor.batchEarlyReleaseInfo="Also release incomplete batches after a certain time span.";
+lang.editor.batchEarlyReleaseOff="Off";
+lang.editor.batchEarlyReleaseByFirstArrivalTime="By first arrival time";
+lang.editor.batchEarlyReleaseByLastArrivalTime="By last arrival time";
+lang.editor.batchEarlyReleaseTime="Time span";
 
 lang.builder={};
 lang.builder.unknownStationType="Unknown station type";
@@ -1014,7 +1027,7 @@ lang.builderSource={};
 lang.builderSource.edge="The source has to have an outgoing edge.<br>Click on <b><i class='bi bi-share-fill'></i> Add edge</b> to connect the source to another station.";
 lang.builderSource.EI="The specified average inter-arrival time <b>E[I]</b> is invalid.<br>A <b>positive number</b> has to be entered.";
 lang.builderSource.CVI="The specified coefficient of variation of the inter-arrival times <b>CV[I]</b> is invalid.<br>A <b>non-negative number</b> has to be entered.";
-lang.builderSource.b="The specified batch size <b>b</b> is invalid.<br>One or two <b>positive integer number</b> spearated by a semicolon has to be entered.";
+lang.builderSource.b="The specified batch size <b>b</b> is invalid.<br>One or two <b>positive integer number</b> separated by a semicolon has to be entered.";
 lang.builderSource.arrivallimit="The specified number of arrivals is invalid.<br>A <b>positive integer number</b> has to be entered.";
 
 lang.builderDelay={};
@@ -1027,8 +1040,8 @@ lang.builderProcess.edge="The process station has to have one or two outgoing ed
 lang.builderProcess.ES="The specified average process time <b>E[S]</b> is invalid.<br>A <b>positive number</b> has to be entered.";
 lang.builderProcess.CVS="The specified coefficient of variation of the process times <b>CV[S]</b> is invalid.<br>A <b>non-negative number</b> has to be entered.";
 lang.builderProcess.ES="The specified average post processing time <b>E[S2]</b> is invalid.<br>A <b>non-negative number</b> has to be entered.";
-lang.builderProcess.CVS="The specified coefficient of variation of the post processinb times <b>CV[S2]</b> is invalid.<br>A <b>non-negative number</b> has to be entered.";
-lang.builderProcess.b="The specified batch size <b>b</b> is invalid.<br>One or two <b>positive integer number</b> spearated by a semicolon has to be entered.";
+lang.builderProcess.CVS="The specified coefficient of variation of the post processing times <b>CV[S2]</b> is invalid.<br>A <b>non-negative number</b> has to be entered.";
+lang.builderProcess.b="The specified batch size <b>b</b> is invalid.<br>One or two <b>positive integer number</b> separated by a semicolon has to be entered.";
 lang.builderProcess.c="The specified number of operators <b>c</b> is invalid.<br>A <b>positive integer number</b> has to be entered.";
 lang.builderProcess.EWT="The specified average waiting time tolerance <b>E[WT]</b> is invalid.<br>A <b>positive number</b> has to be entered.";
 lang.builderProcess.CVWT="The specified coefficient of variation of the waiting time tolerances <b>CV[WT]</b> is invalid.<br>A <b>non-negative number</b> has to be entered.";
@@ -1055,7 +1068,8 @@ lang.builderDuplicate.edge="The duplicate station has to have one or more outgoi
 
 lang.builderBatch={};
 lang.builderBatch.edge="The batch station has to have one outgoing edge.<br>Click on <b><i class='bi bi-share-fill'></i> Add edge</b> to connect the station to another station.";
-lang.builderBatch.b="The specified batch size <b>b</b> is invalid.<br>One or two <b>positive integer number</b> spearated by a semicolon has to be entered.";
+lang.builderBatch.b="The specified batch size <b>b</b> is invalid.<br>One or two <b>positive integer number</b> separated by a semicolon has to be entered.";
+lang.builderBatch.earlyReleaseTimeError="The specified early release time is invalid. A non-negative number has to be entered.";
 
 lang.builderSeparate={};
 lang.builderSeparate.edge="The separate station has to have one outgoing edge.<br>Click on <b><i class='bi bi-share-fill'></i> Add edge</b> to connect the station to another station.";
